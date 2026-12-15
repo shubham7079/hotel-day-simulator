@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f4f3ee">
+  <title>Goodstay — Hotel operations</title><link rel="stylesheet" href="./styles.css"><script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#overview"><span class="brand-mark">G</span><span class="brand-name">goodstay<span>HOTEL OPERATIONS</span></span></a>
+      <div class="property-switch"><span class="property-icon">⌂</span><span><small>PROPERTY</small><strong>The Goodstay Hotel</strong></span><b>⌄</b></div>
+      <p class="nav-label">WORKSPACE</p>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="overview"><span>◫</span> Overview <i>⌁</i></button>
+        <button class="nav-item" data-view="rooms"><span>▦</span> Rooms <i id="nav-room-count">5</i></button>
+        <button class="nav-item" data-view="bookings"><span>▧</span> Bookings <i id="booking-count">0</i></button>
+        <button class="nav-item" data-view="guests"><span>♙</span> Guests</button>
+        <button class="nav-item" data-view="history"><span>▤</span> Guest history <i id="history-count">0</i></button>
+        <button class="nav-item" data-view="activity"><span>◷</span> Activity</button>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="shift-card"><div class="shift-top"><span class="shift-avatar">S</span><span><strong>Front desk</strong><small>Morning shift</small></span><span class="online-dot"></span></div><div class="shift-progress"><i></i></div><div class="shift-meta"><span>Shift progress</span><b id="shift-time">09:00 / 23:00</b></div></div>
+      <div class="sidebar-bottom"><span class="help-mark">?</span><span>Need a hand?<small>Help & documentation</small></span><span>↗</span></div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar"><div class="breadcrumb">Operations <span>/</span> <strong id="page-label">Overview</strong></div><div class="top-actions"><div class="day-chip"><i></i><span id="day-label">DAY 1</span><b id="clock-label">09:00</b></div><button class="top-icon" id="reset-button" title="Reset simulation" aria-label="Reset simulation">↻</button><span class="top-avatar" title="Front desk">S</span></div></header>
+      <main>
+        <section class="page-heading"><div><p class="eyebrow" id="welcome-eyebrow">SUNDAY, DECEMBER 13, 2026 <span>·</span> GOOD MORNING</p><h1 id="welcome-title">Your hotel, <em>at a glance.</em></h1><p class="intro">A clear view of today's operations. Here's what's happening across the property.</p></div><div class="page-actions"><button class="button button-light" id="new-booking-button"><span>▧</span> New booking</button><button class="button button-light" id="header-check-out-button"><span>↗</span> Check out guest</button><button class="button button-dark" id="check-in-button"><span>＋</span> New check-in</button></div></section>
+
+        <section class="stats-grid" aria-label="Hotel summary">
+          <article class="stat-card"><div class="stat-top"><span>OCCUPANCY</span><span class="stat-icon sage">▦</span></div><div class="stat-value"><strong><span id="occupancy-percent">0</span><small>%</small></strong><span class="stat-caption"><b id="occupied-count">0</b> of 5 rooms</span></div><div class="meter"><i id="occupancy-meter"></i></div><p class="stat-foot" id="occupancy-note">All rooms are ready for guests</p></article>
+          <article class="stat-card"><div class="stat-top"><span>REVENUE COLLECTED</span><span class="stat-icon peach">↗</span></div><div class="stat-value"><strong id="revenue-count">₹0</strong><span class="trend neutral">TODAY</span></div><p class="stat-foot stat-foot-spaced">Room charges from today's check-outs</p></article>
+          <article class="stat-card"><div class="stat-top"><span>GUESTS CHECKED IN</span><span class="stat-icon blue">♙</span></div><div class="stat-value"><strong id="checkin-count">0</strong><span class="trend neutral">TODAY</span></div><p class="stat-foot stat-foot-spaced">Guests welcomed at the front desk</p></article>
+        </section>
+
+        <section class="dashboard-grid">
+          <article class="panel rooms-panel" id="rooms-section"><div class="panel-heading"><div><p class="eyebrow">PROPERTY OVERVIEW</p><h2>Room status <span class="heading-count" id="room-heading-count">5 rooms</span></h2></div><button class="text-button" data-go="rooms">View all rooms <span>→</span></button></div><div class="room-grid" id="room-list" aria-live="polite"></div><div class="rooms-summary"><div><i class="available-dot"></i><span><b id="available-summary">5</b> available</span></div><div><i class="occupied-dot"></i><span><b id="occupied-summary">0</b> occupied</span></div><div><i class="dirty-dot"></i><span><b id="dirty-summary">0</b> dirty</span></div><div><i class="maintenance-dot"></i><span><b id="maintenance-summary">0</b> maintenance</span></div><button class="summary-action" id="check-out-button">Check out a guest <span>→</span></button></div></article>
+          <article class="panel activity-panel" id="activity-section"><div class="panel-heading"><div><p class="eyebrow">THE FRONT DESK</p><h2>Recent activity</h2></div><button class="round-arrow" data-go="activity" aria-label="View all activity">↗</button></div><div id="activity-list" class="activity-list" aria-live="polite"></div><button class="activity-link" data-go="activity">See all activity <span>→</span></button></article>
+        </section>
+
+        <section class="lower-grid"><article class="panel arrivals-panel" id="guests-section"><div class="panel-heading"><div><p class="eyebrow">GUEST EXPERIENCE</p><h2>In-house guests</h2></div><span class="soft-count" id="guest-count">0 guests</span></div><div id="guest-list" class="guest-list"></div></article><article class="tip-card"><span class="tip-orbit">✳</span><p class="eyebrow">A LITTLE REMINDER</p><h2>Hospitality is in<br>the details.</h2><p>Every smooth check-in makes someone feel at home. You're doing great.</p><div class="tip-footer"><span>THE GOODSTAY WAY</span><span>✦ ✦ ✦</span></div></article></section>
+
+        <section class="panel reservations-panel" id="bookings-section"><div class="panel-heading"><div><p class="eyebrow">UPCOMING ARRIVALS</p><h2>Today's bookings</h2></div><button class="text-button" id="panel-booking-button">＋ New booking</button></div><div id="booking-list" class="booking-list"></div></section>
+
+        <section class="panel history-panel" id="history-section"><div class="panel-heading history-heading"><div><p class="eyebrow">STAY RECORDS</p><h2>Guest history <span class="heading-count" id="history-total">0 records</span></h2><p class="history-subtitle">Every guest checked in during this simulation, including completed stays.</p></div><label class="history-search"><span>⌕</span><input id="history-search" type="search" placeholder="Search guests" aria-label="Search guest history"></label></div><div class="history-table-wrap"><table class="history-table"><thead><tr><th>GUEST</th><th>ROOM</th><th>CHECKED IN</th><th>CHECKED OUT</th><th>BILL</th><th>STATUS</th></tr></thead><tbody id="history-list"></tbody></table></div><p class="history-empty" id="history-empty">Guest stays will appear here after check-in.</p></section>
+
+        <footer><span>GOODSTAY HOTEL <i>·</i> FRONT DESK SIMULATOR</span><button id="end-day-button">Close today's shift <span>→</span></button></footer>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="guest-dialog"><form id="guest-form"><button type="button" class="dialog-close" id="guest-close" aria-label="Close">×</button><p class="eyebrow" id="dialog-eyebrow">WALK-IN ARRIVAL</p><h2 id="dialog-title">Check in a guest</h2><p class="dialog-help" id="dialog-help">A matching booking uses its room. Walk-ins need an available room of the selected type.</p><label for="guest-name">Guest name</label><input id="guest-name" name="name" maxlength="40" placeholder="e.g. Alex Morgan" autocomplete="off" required><label id="guest-phone-label" for="guest-phone">Phone <span class="optional">OPTIONAL</span></label><input id="guest-phone" name="phone" maxlength="24" placeholder="e.g. 98765 43210" autocomplete="tel"><label id="room-type-label" for="room-type">Room type</label><select id="room-type" name="roomType"><option value="standard">Standard · ₹2,500 / night</option><option value="deluxe">Deluxe · ₹4,000 / night</option></select><p id="form-error" class="form-error" role="alert"></p><button type="submit" class="button button-dark dialog-submit" id="dialog-submit">Confirm check-in</button></form></dialog>
+  <dialog id="booking-dialog"><form id="booking-form"><button type="button" class="dialog-close" id="booking-close" aria-label="Close">×</button><p class="eyebrow">RESERVATIONS</p><h2>Book a room</h2><p class="dialog-help">Reserve inventory for a named guest arriving today.</p><label for="booking-name">Guest name</label><input id="booking-name" maxlength="40" placeholder="e.g. Alex Morgan" required><label for="booking-phone">Phone <span class="optional">OPTIONAL</span></label><input id="booking-phone" maxlength="24" placeholder="e.g. 98765 43210" autocomplete="tel"><label for="booking-type">Room type</label><select id="booking-type"><option value="standard">Standard · ₹2,500 / night</option><option value="deluxe">Deluxe · ₹4,000 / night</option></select><p id="booking-error" class="form-error" role="alert"></p><button type="submit" class="button button-dark dialog-submit">Confirm booking</button></form></dialog>
+  <dialog id="report-dialog"><div class="report-content"><button class="dialog-close" id="report-close" aria-label="Close">×</button><span class="report-stamp">✓</span><p class="eyebrow">SHIFT COMPLETE</p><h2>That's a wrap.</h2><p class="dialog-help">Here's how the hotel did today.</p><div id="report-details" class="report-details"></div><button class="button button-dark dialog-submit" id="new-day-button">Start next day</button></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body></html>
+
